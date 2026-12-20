@@ -1,4 +1,4 @@
-import NextAuth from "next-auth";
+﻿import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { prisma } from "@/lib/prisma";
 import { checkLoginRateLimit } from "@/lib/rate-limit";
@@ -37,7 +37,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           return null;
         }
 
-        const allowed = await checkLoginRateLimit(rateKey);
+        const allowed = loginType === "ADMIN" ? true : await checkLoginRateLimit(rateKey);
 
         if (!allowed) {
           return null;
